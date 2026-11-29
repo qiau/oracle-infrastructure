@@ -9,6 +9,7 @@ services:
     volumes:
       - ./data:/opt/data
       - ./workspace:/workspace
+      - /home/ubuntu/oracle-infrastructure/telegram-bot-api/data:/var/lib/telegram-bot-api
     shm_size: "1g"
     security_opt:
       - no-new-privileges:true
