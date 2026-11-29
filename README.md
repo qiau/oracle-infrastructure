@@ -37,35 +37,35 @@ flowchart LR
 
 Semua network adalah **external network** yang dibuat sekali di host, bukan dibuat otomatis oleh Compose. Tujuannya agar container dari project berbeda bisa saling berkomunikasi lewat nama service.
 
-| Network | Fungsi | Anggota |
-| --- | --- | --- |
-| `proxy` | Ingress dari Cloudflare Tunnel ke layanan HTTP | `cloudflared`, `n8n`, `waha`, `9router`, `beszel`, `adminer` |
-| `backend` | Data plane internal (database, bot, scraper) | `postgres-18`, `telegram`, `telegram-bot-api`, `nitter`, `nitter-redis`, `adminer`, `n8n`, `waha` |
-| `hermes` | Isolasi agent AI dan router model | `hermes`, `9router` |
-| `ollama` | Runtime LLM lokal | `ollama` |
-| `nginx` | Penyajian file media statis | `nginx` |
+| Network   | Fungsi                                         | Anggota                                                                                           |
+| --------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `proxy`   | Ingress dari Cloudflare Tunnel ke layanan HTTP | `cloudflared`, `n8n`, `waha`, `9router`, `beszel`, `adminer`                                      |
+| `backend` | Data plane internal (database, bot, scraper)   | `postgres-18`, `telegram`, `telegram-bot-api`, `nitter`, `nitter-redis`, `adminer`, `n8n`, `waha` |
+| `hermes`  | Isolasi agent AI dan router model              | `hermes`, `9router`                                                                               |
+| `ollama`  | Runtime LLM lokal                              | `ollama`                                                                                          |
+| `nginx`   | Penyajian file media statis                    | `nginx`                                                                                           |
 
 ---
 
 ## Layanan
 
-| Folder | Fungsi | Dokumentasi |
-| --- | --- | --- |
-| [`9router/`](9router/) | Router/API gateway LLM dengan endpoint OpenAI-compatible | `compose.yaml`, `.env.example` |
-| [`adminer/`](adminer/) | Web UI untuk PostgreSQL | `compose.yaml` |
-| [`beszel/`](beszel/) | Monitoring resource server & container | `compose.yaml`, `.env.example` |
-| [`cloudflared/`](cloudflared/) | Tunnel ingress tanpa membuka port publik | `compose.yaml`, `.env.example` |
-| [`hermes/`](hermes/) | Agent AI Nous Research via gateway Telegram | [`README.md`](hermes/README.md) |
-| [`iopaint/`](iopaint/) | Inpainting / penghapus objek gambar (CPU) | `Dockerfile`, `compose.yaml` |
-| [`n8n/`](n8n/) | Otomasi workflow & integrasi | `compose.yaml`, `.env.example` |
-| [`nginx/`](nginx/) | Menyajikan file media statis | `compose.yaml` |
-| [`nitter/`](nitter/) | Frontend alternatif X/Twitter + RSS | [`README.md`](nitter/README.md) |
-| [`ocr-checker/`](ocr-checker/) | Cek gambar channel Telegram dengan Tesseract OCR | [`README.md`](ocr-checker/README.md) |
-| [`ollama/`](ollama/) | Runtime LLM lokal | `compose.yaml` |
-| [`postgres/`](postgres/) | Database utama | `postgres-18/compose.yaml`, `.env.example` |
-| [`telegram/`](telegram/) | Bot admin: profil, cookie, dan scraper | `Dockerfile`, `compose.yaml` |
-| [`telegram-bot-api/`](telegram-bot-api/) | Telegram Bot API server lokal | `compose.yaml`, `.env.example` |
-| [`waha/`](waha/) | WhatsApp HTTP API (engine GOWS) | `compose.yaml`, `.env.example.gows` |
+| Folder                                   | Fungsi                                                   | Dokumentasi                                |
+| ---------------------------------------- | -------------------------------------------------------- | ------------------------------------------ |
+| [`9router/`](9router/)                   | Router/API gateway LLM dengan endpoint OpenAI-compatible | `compose.yaml`, `.env.example`             |
+| [`adminer/`](adminer/)                   | Web UI untuk PostgreSQL                                  | `compose.yaml`                             |
+| [`beszel/`](beszel/)                     | Monitoring resource server & container                   | `compose.yaml`, `.env.example`             |
+| [`cloudflared/`](cloudflared/)           | Tunnel ingress tanpa membuka port publik                 | `compose.yaml`, `.env.example`             |
+| [`hermes/`](hermes/)                     | Agent AI Nous Research via gateway Telegram              | [`README.md`](hermes/README.md)            |
+| [`iopaint/`](iopaint/)                   | Inpainting / penghapus objek gambar (CPU)                | `Dockerfile`, `compose.yaml`               |
+| [`n8n/`](n8n/)                           | Otomasi workflow & integrasi                             | `compose.yaml`, `.env.example`             |
+| [`nginx/`](nginx/)                       | Menyajikan file media statis                             | `compose.yaml`                             |
+| [`nitter/`](nitter/)                     | Frontend alternatif X/Twitter + RSS                      | [`README.md`](nitter/README.md)            |
+| [`ocr-checker/`](ocr-checker/)           | Cek gambar channel Telegram dengan Tesseract OCR         | [`README.md`](ocr-checker/README.md)       |
+| [`ollama/`](ollama/)                     | Runtime LLM lokal                                        | `compose.yaml`                             |
+| [`postgres/`](postgres/)                 | Database utama                                           | `postgres-18/compose.yaml`, `.env.example` |
+| [`telegram/`](telegram/)                 | Bot admin: profil, cookie, dan scraper                   | `Dockerfile`, `compose.yaml`               |
+| [`telegram-bot-api/`](telegram-bot-api/) | Telegram Bot API server lokal                            | `compose.yaml`, `.env.example`             |
+| [`waha/`](waha/)                         | WhatsApp HTTP API (engine GOWS)                          | `compose.yaml`, `.env.example.gows`        |
 
 Detail teknis tiap layanan ada di README folder masing-masing. Untuk layanan yang belum punya README, konfigurasi ada di `compose.yaml` dan `.env.example`.
 
