@@ -14,6 +14,7 @@ services:
 
     networks:
       - backend
+      - hermes
 
     logging:
       driver: json-file
@@ -25,3 +26,6 @@ networks:
   backend:
     external: true
     name: backend
+  hermes:
+    external: true
+    name: hermes
